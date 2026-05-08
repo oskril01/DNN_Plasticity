@@ -1,0 +1,8 @@
+R² decomposition of log D̃:
+  Total SS        = 7755.1329
+  Between-pair SS = 5707.9908  → R²_between = 0.7360
+  Within-pair SS  = 2047.1421   → R²_within  = 0.2640
+
+Interpretation:
+  73.6% of log D̃ variance is between pairs (pair identity matters).
+  26.4% is within-pair variation (η, T could explain this).

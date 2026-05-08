@@ -1,0 +1,110 @@
+=================================================================
+SATURATION-DEVIATION REGRESSION
+=================================================================
+
+Proxy: D̃ = d̄u² − c₃²  (upper bound on ‖1 − ā‖² − c₃²)
+Note: exact D requires per-run ā₁, ā₂, which are not stored.
+D̃ equals D exactly when the orbit is tight (low variation).
+For the regression purpose (structural vs. dynamic), the proxy
+gives the same qualitative answer as the exact quantity.
+
+Rows with D̃ ≤ 0 (dropped): 0  (none — proxy is always positive)
+Rows used in regression: 3240
+
+Model 1 (dynamic only): log_D_proxy ~ log_r + log_eta + log_T
+              Coef.  Std.Err.          t         P>|t|    [0.025    0.975]
+Intercept -1.380468  0.073055 -18.896175  1.253874e-75 -1.523707 -1.237228
+log_r      0.741400  0.012502  59.303790  0.000000e+00  0.716888  0.765912
+log_eta   -0.022581  0.009552  -2.363959  1.813955e-02 -0.041309 -0.003852
+log_T     -0.064115  0.012315  -5.206115  2.048715e-07 -0.088262 -0.039968
+
+  R² = 0.5231,  adj-R² = 0.5227
+  AIC = 9631.41
+
+Model 1 mixed-effects (random intercept):
+          Mixed Linear Model Regression Results
+=========================================================
+Model:            MixedLM Dependent Variable: log_D_proxy
+No. Observations: 3240    Method:             ML         
+No. Groups:       9       Scale:              0.6220     
+Min. group size:  360     Log-Likelihood:     -3853.9299 
+Max. group size:  360     Converged:          Yes        
+Mean group size:  360.0                                  
+----------------------------------------------------------
+           Coef.   Std.Err.    z     P>|z|  [0.025  0.975]
+----------------------------------------------------------
+Intercept  -1.380     0.330  -4.185  0.000  -2.027  -0.734
+log_r       0.741     0.160   4.628  0.000   0.427   1.055
+log_eta    -0.023     0.007  -3.204  0.001  -0.036  -0.009
+log_T      -0.064     0.009  -7.057  0.000  -0.082  -0.046
+Group Var   0.520     0.312                               
+=========================================================
+
+
+Model 2 (dynamic + NSS): log_D_proxy ~ log_r + log_eta + log_T + NSS_z
+              Coef.  Std.Err.          t          P>|t|    [0.025    0.975]
+Intercept -1.487695  0.063503 -23.426984  3.047108e-112 -1.612206 -1.363184
+log_r      0.663264  0.011115  59.673501   0.000000e+00  0.641471  0.685057
+log_eta   -0.022581  0.008292  -2.723204   6.499915e-03 -0.038839 -0.006323
+log_T     -0.064115  0.010691  -5.997275   2.228043e-09 -0.085076 -0.043154
+NSS_z     -0.543539  0.016700 -32.546365  2.980696e-201 -0.576284 -0.510795
+
+  R² = 0.6407,  adj-R² = 0.6403
+  AIC = 8715.68
+  ΔR² vs Model 1: +0.1176
+
+Model 2 mixed-effects:
+          Mixed Linear Model Regression Results
+=========================================================
+Model:            MixedLM Dependent Variable: log_D_proxy
+No. Observations: 3240    Method:             ML         
+No. Groups:       9       Scale:              0.6220     
+Min. group size:  360     Log-Likelihood:     -3850.4330 
+Max. group size:  360     Converged:          Yes        
+Mean group size:  360.0                                  
+----------------------------------------------------------
+           Coef.   Std.Err.    z     P>|z|  [0.025  0.975]
+----------------------------------------------------------
+Intercept  -1.488     0.229  -6.499  0.000  -1.936  -1.039
+log_r       0.663     0.111   5.968  0.000   0.445   0.881
+log_eta    -0.023     0.007  -3.204  0.001  -0.036  -0.009
+log_T      -0.064     0.009  -7.057  0.000  -0.082  -0.046
+NSS_z      -0.544     0.167  -3.255  0.001  -0.871  -0.216
+Group Var   0.237     0.143                               
+=========================================================
+
+
+Wald test (model 2 dynamic exponents): β = 1 for ['log_r', 'log_eta', 'log_T']
+  F = 8677.8694,  p = 0
+  => REJECT β=(1,1,1) — exponents deviate from 1
+
+Model 3 note: log_r is constant within each pair (r = dH/N is pair-level),
+so it is PERFECTLY COLLINEAR with pair_id fixed effects and is dropped.
+NSS_z is likewise pair-level and dropped.  Model 3 tests only
+within-pair effects of log_eta and log_T.
+
+
+Model 3 (pair FE): log_D_proxy ~ log_eta + log_T + C(pair_id)
+                           Coef.  Std.Err.          t          P>|t|    [0.025    0.975]
+Intercept              -4.545886  0.065446 -69.460435   0.000000e+00 -4.674205 -4.417566
+C(pair_id)[T.(1, 3)]    2.582690  0.058804  43.920620   0.000000e+00  2.467394  2.697987
+C(pair_id)[T.(12, 13)] -0.378094  0.058804  -6.429785   1.466213e-10 -0.493391 -0.262798
+C(pair_id)[T.(22, 28)]  3.293883  0.058804  56.014998   0.000000e+00  3.178587  3.409180
+C(pair_id)[T.(24, 29)]  3.361748  0.058804  57.169086   0.000000e+00  3.246452  3.477044
+C(pair_id)[T.(26, 27)]  2.801559  0.058804  47.642652   0.000000e+00  2.686263  2.916856
+C(pair_id)[T.(6, 8)]    2.091874  0.058804  35.573909  3.614366e-234  1.976578  2.207170
+C(pair_id)[T.(7, 8)]    2.226583  0.058804  37.864746  5.921820e-260  2.111287  2.341879
+C(pair_id)[T.(9, 19)]   3.351669  0.058804  56.997682   0.000000e+00  3.236373  3.466965
+log_eta                -0.022581  0.007049  -3.203313   1.371778e-03 -0.036402 -0.008759
+log_T                  -0.064115  0.009088  -7.054612   2.108547e-12 -0.081935 -0.046296
+
+  R² = 0.7408,  adj-R² = 0.7400
+  AIC = 7669.46
+  ΔR² vs Model 1: +0.2177
+  ΔR² vs Model 2: +0.1001
+
+Wald test (model 3 within-pair exponents): β = 1 for ['log_eta', 'log_T']
+  F = 17376.1926,  p = 0
+  => REJECT β=(1,1,1) — exponents deviate from 1
+
+Model comparison table saved to deviation_regression_table.csv

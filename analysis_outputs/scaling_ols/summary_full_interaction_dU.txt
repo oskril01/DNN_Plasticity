@@ -1,0 +1,31 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               response   R-squared:                       0.790
+Model:                            OLS   Adj. R-squared:                  0.790
+Method:                 Least Squares   F-statistic:                     1739.
+Date:                Tue, 05 May 2026   Prob (F-statistic):               0.00
+Time:                        00:28:21   Log-Likelihood:                 1954.3
+No. Observations:                3240   AIC:                            -3893.
+Df Residuals:                    3232   BIC:                            -3844.
+Df Model:                           7                                         
+Covariance Type:            nonrobust                                         
+======================================================================================
+                         coef    std err          t      P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------
+Intercept              0.5728      0.003    218.089      0.000       0.568       0.578
+r_z                    0.2275      0.003     82.267      0.000       0.222       0.233
+NSS_z                 -0.0644      0.003    -24.298      0.000      -0.070      -0.059
+r_z:NSS_z              0.0033      0.003      1.053      0.292      -0.003       0.009
+log_S0_z               0.0029      0.003      1.078      0.281      -0.002       0.008
+r_z:log_S0_z          -0.0008      0.003     -0.306      0.760      -0.006       0.004
+NSS_z:log_S0_z         0.0203      0.003      7.165      0.000       0.015       0.026
+r_z:NSS_z:log_S0_z    -0.0319      0.003    -10.039      0.000      -0.038      -0.026
+==============================================================================
+Omnibus:                      435.388   Durbin-Watson:                   0.168
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              635.349
+Skew:                           0.997   Prob(JB):                    1.09e-138
+Kurtosis:                       3.854   Cond. No.                         2.61
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.

@@ -1,0 +1,26 @@
+DATA REQUIRED FOR FULL ANALYSIS
+================================
+
+analyze_saturation_geometry.py found NO per-step trajectory data on disk.
+The following two datasets would enable the full analysis:
+
+Option A (minimal): per-run (ā₁, ā₂) averaged over the last 2T steps.
+  Shape: (n_pairs, n_lr, n_dt, n_mc, 2)
+  Derivable from the experiment code as:
+      a_bar = traj[-2*deltaT:].mean(axis=0)   # shape (2,)
+  where traj = np.exp(-losses)  (accuracy from BCE loss)
+
+Option B (full): per-step (a₁(t), a₂(t)) over the last 2T steps.
+  Shape: (n_pairs, n_lr, n_dt, n_mc, 2*T_max, 2)
+  This enables:
+    - Orbit visualization (trajectory colored by time)
+    - Mean orbital distance from the hyperbola: (1/2T)Σ|a₁(t)a₂(t) − c₁|/c₁
+    - Exact saturation indicator: ā₁ā₂ ≤ c₁
+
+What to add in plasticity_experiments.py → get_utopia_information():
+    a_bar[i]  = traj[-2*deltaT:].mean(axis=0)          # option A
+    a_traj[i] = traj[-2*deltaT:]                        # option B
+
+Current script proceeds in proxy mode:
+    ā₁ ≈ ā₂ ≈ 1 − d̄u/√2  (symmetric orbit approximation)
+    D̃  = d̄u² − c₃²        (proxy for ‖1 − ā‖² − c₃²)

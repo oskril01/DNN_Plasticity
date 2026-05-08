@@ -1,0 +1,14 @@
+UNDERFITTING DIAGNOSTIC: trajectory part SKIPPED
+=================================================
+
+The smoking-gun test requires min_t ℓᵢ(t) within the first phase for each run,
+plotted against ηTr faceted by pair. This requires per-step loss arrays.
+
+DataSet_parallel.npy provides only:
+  - distances (6×6×10 time-averaged d̄u)
+  - variations (6×6×10 robustness Δa₁)
+  - lengths   (6×6×10 training durations per phase, not per-step losses)
+
+The aggregate 'underfitting corner' plot (median dU at low S₀ vs NSS) is saved
+as plots/underfitting_corner.png. It provides indirect evidence for underfitting
+but cannot confirm the minimum-loss story.

@@ -1,0 +1,20 @@
+SATURATION CHECK SKIPPED
+========================
+
+The saturation hypothesis requires per-row empirical ā₁·ā₂ values,
+computed from individual task accuracies a₁ and a₂ at each time step.
+
+DataSet_parallel.npy contains the following aggregates per (η, T, MC) cell:
+  - distances:  time-averaged utopia distance d̄u
+  - variations: robustness Δa₁
+  - lengths:    training length (number of gradient steps per phase)
+
+The per-step accuracy trajectories a₁(t), a₂(t) are NOT stored.
+Without these, ā₁·ā₂ cannot be recovered, and the saturation plot
+  ā₁·ā₂  vs  c₁ = 4^(-r)
+cannot be produced.
+
+To enable this check, re-run the training experiment saving per-step
+accuracy arrays of shape (n_steps,) per run.
+
+SATURATION FRACTION: Not computable from available data.

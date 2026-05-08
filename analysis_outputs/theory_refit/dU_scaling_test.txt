@@ -1,0 +1,53 @@
+Rows in dataset:     3240
+Rows with y_dU <= 0: 0  (these were dropped)
+  (floor c3 = sqrt(2)*(1-2^(-r)) is not violated by any row)
+Rows used in regression: 3240
+
+
+Pooled OLS: log(dU - c3) ~ log_r + log_eta + log_T + NSS_z
+              Coef.  Std.Err.          t          P>|t|    [0.025    0.975]
+Intercept -1.967975  0.053403 -36.851226  1.548592e-248 -2.072683 -1.863268
+log_r      0.023562  0.009347   2.520836   1.175533e-02  0.005236  0.041889
+log_eta   -0.010758  0.006973  -1.542811   1.229743e-01 -0.024430  0.002914
+log_T     -0.036894  0.008990  -4.103729   4.165798e-05 -0.054521 -0.019267
+NSS_z     -0.455773  0.014044 -32.452601  2.971256e-200 -0.483309 -0.428236
+
+  R² = 0.2652,  adj-R² = 0.2643
+  AIC = 7593.19,  BIC = 7623.61
+
+Mixed-effects (random intercept by pair_id):
+         Mixed Linear Model Regression Results
+========================================================
+Model:            MixedLM Dependent Variable: log_y_dU  
+No. Observations: 3240    Method:             ML        
+No. Groups:       9       Scale:              0.4189    
+Min. group size:  360     Log-Likelihood:     -3210.8282
+Max. group size:  360     Converged:          Yes       
+Mean group size:  360.0                                 
+--------------------------------------------------------
+              Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+--------------------------------------------------------
+Intercept     -1.968    0.203 -9.683 0.000 -2.366 -1.570
+log_r          0.024    0.099  0.238 0.812 -0.171  0.218
+log_eta       -0.011    0.006 -1.860 0.063 -0.022  0.001
+log_T         -0.037    0.007 -4.948 0.000 -0.052 -0.022
+NSS_z         -0.456    0.149 -3.062 0.002 -0.747 -0.164
+Group Var      0.189    0.138                           
+========================================================
+
+
+============================================================
+Wald Tests (dU — log(dU - c3))
+============================================================
+
+Joint: β_log_r = β_log_eta = β_log_T = 1
+  F = 15075.1326,  p = 0
+  => REJECT at α=0.05 (slopes deviate from 1)
+
+Pairwise: β_log_eta = β_log_T  (S0 = ηTr collapse hypothesis)
+  F = 5.2767,  p = 0.0216759
+  => η and T scale differently; S0 collapse is violated
+
+Pairwise: β_log_r = β_log_eta
+  F = 8.6616,  p = 0.00327301
+  => r and η have different scaling exponents

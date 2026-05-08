@@ -1,0 +1,3 @@
+=== grouped_interaction (dU) ===
+  log_S0_z:NSS_z:  coef = +0.0297,  p = 6.491e-27
+  => Larger NSS amplifies the effect of switching strain S0 on dU, opposite to the simplest flattening interpretation.
